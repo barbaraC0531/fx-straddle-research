@@ -1,0 +1,6 @@
+stage,date,status,user_input,assistant_operationalization,result_use
+Stage 1 A/B/C,2026-11-30,Frozen before Stage 1 estimation,"Asked whether performance came from persistent currency differences","Specified currency-side P&L fixed effects, within-currency IV and 63-day RV deviations, annual expanding fits and forecast-P&L portfolio optimization",Exploratory baseline comparison
+Contribution diagnostic,2026-11-30,Requested after observing C,"Asked which component contributed most","Held C coefficients fixed, switched signals on sequentially and reselected positions; decomposition is order-dependent","Motivated removing RV"
+D,2026-11-30,Post-result ablation,"Asked to remove RV after the contribution diagnostic","Re-estimated a fresh IV-only slope by side and annual fold",Exploratory
+E,2026-12-01,Post-result ablation,"Asked for IV deviation on its own","Ranked current IV minus the same currency's expanding historical mean IV",Exploratory and hypothesis-generating
+2020 diagnostic,2026-12-01,Ex-post diagnostic,"Asked why IV-based strategies weakened around 2020","Decomposed long/short legs, payoff/premium ratios, currencies and macro windows",Mechanism discussion only; not a trading rule

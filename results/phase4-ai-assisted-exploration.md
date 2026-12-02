@@ -103,6 +103,14 @@ The result is not eliminated by removing any one currency. The most demanding si
 
 [Cash-flow components](../data/phase4/e_component_attribution.csv) · [Rank outcome profile](../data/phase4/e_rank_outcome_profile.csv) · [HAC rank tests](../data/phase4/e_rank_ordering_hac_tests.csv) · [Forced-ranking exceptions](../data/phase4/e_forced_ranking_attribution.csv) · [Currency attribution](../data/phase4/e_currency_leg_attribution.csv) · [Leave-one-currency-out diagnostic](../data/phase4/e_leave_one_currency_out.csv)
 
+### Why deviation differs from raw IV
+
+The same 1,152 currency-month long-straddle outcomes were also ranked by raw IV, so this comparison holds the opportunity set and trade accounting fixed. Raw IV mainly orders persistent volatility levels: moving up one raw-IV rank increased midpoint premium by $184.86 (HAC p < 0.001), but subsequent terminal payoff increased by a nearly matching $181.41 (HAC p < 0.001). The resulting gross-P&L slope was only −$3.89 per rank (p = 0.805), and the low-two minus high-two gross spread was $117.73 per trade (p = 0.497).
+
+IV deviation produced a different ordering. Premium rose by $35.13 per rank (p = 0.014), while subsequent payoff did not rise (−$11.26 per rank, p = 0.672). The corresponding gross-P&L slope was −$47.13 (p = 0.004), and the low-two minus high-two gross spread was $681.46 (p = 0.00023). Raw IV therefore identifies currencies whose options cost more and subsequently pay more; deviation identifies temporary premium variation that was not matched by payoff in this development sample. This distinction is descriptive and does not establish that the deviation wedge is an arbitrage rather than compensation for state-dependent tail risk.
+
+[Raw-IV versus IV-deviation rank tests](../data/phase4/raw_iv_vs_deviation_rank_tests.csv)
+
 ## What failed in 2020
 
 E earned positive annual P&L in every year from 2013 through 2019, then lost $24,159 in 2020. Raw IV A lost $33,098 in 2020. The damage was concentrated in short-volatility positions:
@@ -119,10 +127,14 @@ For E's short leg, the absolute realized-payoff-to-mid-premium ratio rose from 0
 
 During that holding window Brent fell about 71%, VIX peaked at 82.69 and the broad U.S. dollar index rose 4.14%. E short-leg P&L had a −0.289 correlation with the holding-period VIX peak shock in the full sample, but +0.058 before 2020 and +0.037 after excluding March 2020. The evidence therefore looks more like a rare nonlinear tail-state failure than a stable linear VIX exposure.
 
-[2020 method-side P&L](../data/phase4/2020_method_side_pnl.csv) · [Payoff-to-premium ratios by period](../data/phase4/2020_payoff_premium_by_period.csv)
+As an ex-post diagnostic, reversing both sides of E in 2020—buying ranks 11–12 and selling ranks 1–2—would have earned $18,452 gross and $12,746 net after $5,706 of modeled option execution cost. The original E lost $18,452 gross and $24,159 net after a similar cost. The apparent reversal was asymmetric: long high-deviation positions earned $12,993 net, whereas short low-deviation positions lost $247. The reversed portfolio was positive in only six of twelve months and its annual profit was concentrated in March, May and November. This supports a 2020 failure of the high-deviation short assumption, not a stable instruction to reverse the whole factor or a claim that volatility strategies should not be used in crises.
+
+[2020 method-side P&L](../data/phase4/2020_method_side_pnl.csv) · [Payoff-to-premium ratios by period](../data/phase4/2020_payoff_premium_by_period.csv) · [Original versus fully reversed E by month](../data/phase4/2020_e_original_vs_reversed_monthly.csv)
 
 ## Interpretation and boundary
 
 The long-low-IV/short-high-IV trade does not predict spot direction. It assumes the option premium embedded in high IV will, on average, exceed the physical realized payoff and costs. A high historical IV rank or a high within-currency IV deviation need not mean that options are expensive relative to the risk actually about to realize. ATM IV can also compress information about jumps, skew, liquidity and crisis demand.
 
-The 2020 evidence motivates questions about forecast realized variance, common FX stress, tail exposure and no-trade regions. It does not by itself justify adding a fitted regime filter. No 2021–2025 result should be inspected until a new user-authored protocol fixes the economic hypothesis, variables, estimation window and trading rule. The Phase 4 branch should remain separate from the paper replication and earlier prespecified robustness tests.
+The 2020 evidence motivates questions about forecast realized variance, common FX stress, tail exposure, absolute eligibility thresholds and no-trade regions. A useful next stage would separate a cross-sectional selection signal from an entry-time state variable: E could continue to identify relative candidates while an ex-ante common-FX stress measure decides whether the short-high-deviation leg, or the entire portfolio, is eligible to trade. Relaxing the fixed two-per-side rule is a separate extension that would allow fewer positions or cash when deviations do not clear a past-only absolute threshold.
+
+These extensions must not be fitted merely to exclude the known 2020 loss. The current evidence does not by itself justify a regime filter, a full factor reversal or an all-weather claim. No 2021–2025 result should be inspected until a new user-authored protocol fixes the economic hypothesis, entry-time variables, estimation window, thresholds, treatment of unused vega and trading rule. The Phase 4 branch should remain separate from the paper replication and earlier prespecified robustness tests.

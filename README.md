@@ -1,14 +1,70 @@
-# Which characteristics help select FX straddles?
+# From Raw IV to Within-Currency IV Deviation in FX Straddles
 
-Does ranking currencies by past straddle returns or by the width of the option bid–ask spread improve on a simple implied-volatility (IV) trade? Does the raw-IV rule become more robust when the currency universe expands? We test each characteristic on its own, each of the three pairs of characteristics, all three together, and four prespecified currency universes in monthly portfolios of one-month FX straddles.
+## Current research question
 
-**Raw IV alone earned the highest net P&L and Sharpe in the development comparison.** Buying low-IV straddles and selling high-IV straddles earned $110,183 over the 109 months shared by all specifications. Adding a bid–ask spread screen earned $77,959. The same standalone IV rule earned just $1,013 over the subsequent ten years. Broader prespecified universes earned positive later-period P&L, but their later Sharpe ratios remained between 0.16 and 0.17.
+**Does within-currency IV deviation identify a cross-sectional wedge between FX option premium and subsequent payoff, and under what entry-time states does that wedge fail?**
 
-**A prespecified 6M-minus-1M IV slope did not rescue the strategy.** The slope portfolio earned positive development P&L in all four fixed universes, but none of its paired differences versus raw IV was statistically significant. From 2016 through 2025, all four slope portfolios had negative P&L while the matched raw-IV portfolios were positive. [Slope, common-month, concentration and cost evidence](results/phase3-6m-slope-and-robustness.md)
+The project began as a replication and robustness study of the long-low-IV/short-high-IV FX straddle trade. Raw IV performed well in the original development sample but did not carry forward, and neither additional characteristics nor broader prespecified currency universes restored its earlier Sharpe. That decay led to the current question: raw IV mixes persistent volatility differences across currencies with temporary changes in option pricing. A later exploratory branch therefore compares raw IV with each currency's current IV relative to its own historical mean.
 
-**A later Phase 4 branch is exploratory and AI-assisted.** It replaces the fixed raw-IV sort with currency-specific historical-P&L forecasts and within-currency IV/RV deviations. The exact conditional-P&L specification and its 63-day RV choice were proposed by the coding assistant, not derived from either benchmark paper. After observing the initial A/B/C results, signal-contribution diagnostics motivated post-result ablations D and E. Pure IV deviation E earned $97,558 over 2013–2020, but its advantage over the independently refitted currency-history-plus-IV model D was not statistically significant (HAC p = 0.249), and 2020 produced a $24,159 loss. On the same currency-month outcomes, raw IV ordered higher premiums together with nearly matching higher payoffs and had no significant P&L slope; deviation ordered higher premiums without higher subsequent payoffs, producing a $681 low-minus-high gross spread per trade (HAC p = 0.00023). Fully reversing E in 2020 would have earned $12,746 net, but the gain came from buying high-deviation currencies; selling low-deviation currencies lost slightly, and the reversal worked in only six months. Treat these results as hypothesis-generating, not as a prespecified strategy test or a fitted regime rule. [Methods, provenance, raw-versus-deviation evidence and 2020 diagnostic](results/phase4-ai-assisted-exploration.md)
+The current result is not a new paper replication. Methods C–E and the state analysis are AI-assisted, exploratory and post-result in important places. The 2013–2020 period is a development sample for this branch. The 2021–2025 outcomes have not been inspected for Method E or any future gate, although those years were already examined for the earlier raw-IV benchmark.
 
-## Research papers and benchmarks
+## Current findings
+
+### Strategy comparison
+
+All five methods below use the same 12-currency universe, 96 expiry months from January 2013 through December 2020, two longs and two shorts, and USD 250 absolute vega per position.
+
+| Method | Selection rule | Net P&L | Annualized Sharpe | Maximum drawdown |
+| --- | --- | ---: | ---: | ---: |
+| A | Raw IV: long two lowest, short two highest | −$9,530 | −0.091 | $44,084 |
+| B | Expanding currency-side historical P&L | +$56,054 | 0.491 | $27,566 |
+| C | Currency history + IV deviation + 63-day RV deviation | +$48,996 | 0.407 | $22,108 |
+| D | Currency history + IV deviation | +$60,765 | 0.553 | $19,262 |
+| E | Pure within-currency historical-mean IV deviation | **+$97,558** | **0.899** | $29,065 |
+
+E beat A by $107,088 on the matched months (HAC p = 0.00022), but it was chosen after earlier results were reviewed. Its $36,793 advantage over the independently refitted D model was not statistically significant (HAC p = 0.249). These are development comparisons, not multiple-testing-adjusted confirmatory evidence.
+
+### Why deviation differs from raw IV
+
+Every one of the 1,152 eligible currency-months was repriced as the same hypothetical long straddle. Raw IV mainly identifies persistent volatility levels: moving up one raw-IV rank raised midpoint premium by $184.86 and subsequent payoff by a nearly matching $181.41. Its gross-P&L slope was only −$3.89 per rank (p = 0.805).
+
+IV deviation generated a different ordering. Premium increased by $35.13 per rank (p = 0.014), while subsequent payoff did not increase (−$11.26, p = 0.672). Gross long-straddle P&L fell by $47.13 per rank (p = 0.004), and ranks 1–2 beat ranks 11–12 by $681.46 gross per trade (p = 0.00023). In this development sample, deviation identified temporary premium differences that were not matched by later terminal payoff. This is a cash-flow ordering result, not proof of behavioral mispricing or arbitrage.
+
+E earned $130,840 before modeled option execution cost and $97,558 after $33,282 of cost. Its long leg contributed $63,374 net and its short leg $34,185. Removing any one currency leaves positive aggregate P&L; removing the largest contributor, AUD, leaves $71,888 and a 0.717 Sharpe. [Exact methods, provenance, mechanism and dependence diagnostics](results/phase4-ai-assisted-exploration.md)
+
+![Hypothetical long-straddle outcomes by within-month IV-deviation rank](figures/phase4-e-rank-outcome-profile.png)
+
+### What failed in 2020
+
+E earned +$121,717 over 2013–2019 and then lost $24,159 in 2020. The high-deviation short leg supplied $20,569 of the annual loss: its terminal-payoff-to-mid-premium ratio rose from 0.806 before 2020 to 1.224 in 2020. The low-deviation long leg also lost $3,589, but its ratio of 0.959 was much closer to midpoint breakeven before execution cost.
+
+A full reversal in 2020 would have earned $12,746 net, but the result was asymmetric. Buying high-deviation currencies earned $12,993; selling low-deviation currencies lost $247. The reversed portfolio worked in only six of twelve months and was dominated by March, May and November. The evidence therefore identifies a failure of the high-deviation short assumption, not a stable instruction to reverse the entire factor.
+
+### A simple high-volatility gate does not explain the failure
+
+The first entry-state diagnostic fixed four variables before running: the cross-sectional median IV deviation, the fraction of positive deviations, the median one-month IV change and the median 63-day RV deviation. None significantly predicted worse short-leg P&L or a higher subsequent payoff/premium ratio. Broadly high IV readings usually coincided with *better* short outcomes because premium had risen enough to compensate the seller.
+
+The 2020 sequence illustrates the problem. March entered with a median IV change at the 96.9th sample percentile while lagged RV was still low; the short leg lost $14,907. At the April entry, both median IV deviation and IV change were at their sample maxima, yet the short leg earned $9,325 because premium had caught up. In May, IV had fallen sharply while RV deviation reached the 99th percentile; the short leg lost $8,706. “Do not short when volatility is high” would therefore miss some losses and remove the best 2020 short month.
+
+The next economic object is **underpriced stress**, not high volatility by itself: whether premium on the selected high-deviation currencies is sufficient relative to their conditional tail payoff. Candidate entry information includes the IV-versus-recent-RV gap, absolute premium, term structure, 25-delta risk reversal and butterfly, and global risk-off or funding shocks. No gate, threshold or factor reversal has yet been selected. [Entry-state protocol, results and limitations](results/phase4-entry-state-diagnostic.md)
+
+![Method E short-leg outcome versus four entry-time common FX state variables](figures/phase4-e-entry-state-vs-short-pnl.png)
+
+## What the evidence currently supports
+
+Within the 2013–2020 development sample, within-currency IV deviation predicts a cross-sectional wedge between entry premium and subsequent terminal payoff. The wedge is not present in the same way for raw IV, is not eliminated by removing one currency, and is vulnerable to rare short-volatility tail losses. The present evidence does **not** establish a causal mispricing, an all-weather strategy, an executable regime gate or out-of-sample profitability.
+
+## How the research evolved
+
+1. **Original benchmark:** replicate the raw-IV strategy and document its development profitability and later decay.
+2. **Characteristic tests:** compare IV, long-term straddle momentum and illiquidity alone and in independent double/triple sorts.
+3. **Prespecified robustness:** expand the universe and test a 6M-minus-1M IV slope; neither restores the original performance.
+4. **Exploratory conditional models:** build currency-history, IV-deviation and RV-deviation methods A–C.
+5. **Post-result ablations:** remove RV to form D, then isolate pure IV deviation as E.
+6. **Mechanism analysis:** decompose E into premium, payoff, hedge P&L and execution cost; compare raw IV with deviation.
+7. **Failure-state analysis:** examine 2020 and test simple entry-time common-volatility states before considering a gate.
+
+## Research origin and paper benchmarks
 
 **The baseline strategy** comes from Fullwood, James and Marsh (2021), *Volatility and the Cross-Section of Returns on FX Options*. They buy low-IV and sell high-IV straddles. Their monthly comparison reports a mean long–short return of 42.53% on entry premium (Table 12). We apply their ranking rule to six USD pairs and measure the net dollar P&L of a vega-sized portfolio. [Paper and accepted manuscript](https://openaccess.city.ac.uk/id/eprint/24959/)
 
@@ -91,7 +147,9 @@ The expanded universes do not restore the original development performance after
 
 The Bloomberg collection and values-only QA for 1M IV, spot, 1M forwards, 3M IV, 6M IV, 25-delta risk reversals and 25-delta butterflies are complete for the Phase 3 pack. The original-six Phase 3 implementation exactly reconciles 251 months and 1,004 trades to the archived model.
 
-Common-month paired universe comparisons with HAC inference, currency-concentration diagnostics, transaction-cost breakevens and the prespecified 6M-minus-1M IV slope test are complete. Phase 4 is preserved separately as an AI-assisted exploratory branch with an explicit provenance record; it does not revise the status of the earlier prespecified tests. Any new rule intended for confirmatory evaluation must be written and approved before examining 2021–2025. Detailed Batch C/NDF conventions and executable 25-delta wing pricing remain deferred because they are not required for the four fixed universes.
+Common-month paired universe comparisons with HAC inference, currency-concentration diagnostics, transaction-cost breakevens and the prespecified 6M-minus-1M IV slope test are complete. Phase 4 now includes exact cash-flow reconciliation, rank-outcome tests, raw-IV-versus-deviation comparisons, currency deletion diagnostics, the 2020 reversal counterfactual and the first entry-state diagnostic. The state result rejects a simple “high volatility means stay out” interpretation; the next mechanism question is whether option-surface and underlying information can identify underpriced stress without fitting a rule merely to exclude 2020.
+
+Phase 4 remains an AI-assisted exploratory branch with an explicit provenance record and does not revise the status of the earlier prespecified tests. Any new gate must be written and approved before examining Method E over 2021–2025. Detailed Batch C/NDF conventions and executable 25-delta wing pricing remain deferred until a tail-signal protocol establishes that they are required.
 
 The nine-slide final presentation draft is also complete. It keeps the proposal's visual style and tells the result as a robustness-and-decay study rather than a profitable-strategy claim. [Presentation sequence, required caveats and remaining work](results/final-presentation-outline.md)
 
@@ -103,9 +161,10 @@ The currency attribution shows that most of the six-pair deterioration came from
 
 ## Portfolio construction
 
-- The six pairs are USD/CAD, USD/CHF, USD/HKD, USD/JPY, USD/MXN and USD/SEK. Each European straddle combines a call and put struck at the one-month forward and held to a next-month-end expiry proxy.
+- The original benchmark uses USD/CAD, USD/CHF, USD/HKD, USD/JPY, USD/MXN and USD/SEK. The Phase 4 universe contains AUD, CAD, CHF, DKK, EUR, GBP, HKD, JPY, MXN, NOK, NZD and SEK against USD. Each European straddle combines a call and put struck at the one-month forward and held to a next-month-end expiry proxy.
 - Raw IV uses the one-month ATM midpoint. Illiquidity uses ask IV less bid IV. Momentum sums the nine most recent unhedged straddle returns whose expiries strictly precede entry. The underlying raw-IV sort follows [Fullwood, James and Marsh (2021)](https://doi.org/10.1016/j.jfineco.2021.04.030).
-- Each single-signal portfolio holds four positions at USD 250 vega per volatility point. The double and triple sorts scale exposure to the number of eligible names as described above. Longs pay ask and shorts receive bid. An initial forward delta hedge is held through expiry. Returns use USD 1 million of fixed reference capital. The model omits forward execution spreads and margin costs.
+- Method E subtracts each currency's past-only annual-fold mean IV, ranks the 12 deviations and buys ranks 1–2 while selling ranks 11–12. It is a relative forced rank: it always selects four currencies even when deviations do not cross zero.
+- Each single-signal and Phase 4 portfolio holds four positions at USD 250 vega per volatility point. The double and triple sorts scale exposure to the number of eligible names as described above. Longs pay ask and shorts receive bid. An initial forward delta hedge is held through expiry. Returns use USD 1 million of fixed reference capital. The model omits forward execution spreads and margin costs.
 
 ## Reproduce the reported results
 
@@ -113,4 +172,4 @@ Run `python analyze.py` with Python 3.9 or later for the longer single-signal co
 
 The single-signal file rounds P&L to cents and momentum spreads to four decimals. Empty observations mark unavailable or unevaluated results. The 26-sort file retains the calculated portfolio P&L and exposure for each month. Repricing the underlying trades requires separate access to the historical IV bid/ask, spot, one-month forward and USD funding inputs.
 
-The decay study publishes only derived, aggregate outputs: [annual strategy statistics](data/iv_factor_decay/annual_strategy_statistics.csv), [trend and fixed-split tests](data/iv_factor_decay/decay_and_trend_tests.csv), [segment mean tests](data/iv_factor_decay/segment_mean_statistics.csv), [currency-period comparison](data/iv_factor_decay/currency_period_side_comparison.csv), and [currency-year-side attribution](data/iv_factor_decay/currency_year_side_attribution.csv). Phase 4 likewise publishes only [aggregate strategy, annual, comparison and diagnostic tables](data/phase4/). Proprietary Bloomberg inputs, candidate scores and trade-level ledgers are not included.
+The decay study publishes only derived, aggregate outputs: [annual strategy statistics](data/iv_factor_decay/annual_strategy_statistics.csv), [trend and fixed-split tests](data/iv_factor_decay/decay_and_trend_tests.csv), [segment mean tests](data/iv_factor_decay/segment_mean_statistics.csv), [currency-period comparison](data/iv_factor_decay/currency_period_side_comparison.csv), and [currency-year-side attribution](data/iv_factor_decay/currency_year_side_attribution.csv). Phase 4 likewise publishes only [aggregate strategy, annual, mechanism, reversal and state-diagnostic tables](data/phase4/). Proprietary Bloomberg inputs, candidate scores and trade-level ledgers are not included.

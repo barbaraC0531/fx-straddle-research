@@ -79,6 +79,30 @@ E beat A by $107,088 over the 96 matched months (HAC p = 0.00022). The increment
 
 [Strategy summary](../data/phase4/strategy_summary.csv) · [Annual P&L](../data/phase4/annual_net_pnl.csv) · [Paired comparisons](../data/phase4/paired_comparisons.csv)
 
+## How E earned in the development sample
+
+The fixed trade accounting gives an exact economic identity. At midpoint prices, the short straddle is the negative of the corresponding hypothetical long straddle. Method E's monthly gross P&L is therefore the subsequent USD-250-vega long-straddle outcome of ranks 1–2 minus the outcome of ranks 11–12. Across 2013–2020, that rank spread earned **$130,840 gross**. Modeled option execution cost was **$33,282**, leaving the reported **$97,558 net**. The long leg contributed $63,374 net and the short leg contributed $34,185.
+
+To see what the ranking predicts, every eligible currency-month was repriced as the same hypothetical long straddle and grouped by its within-month IV-deviation rank. Each rank contains 96 observations. The average relationship is not perfectly monotonic rank by rank, but the endpoints and the full cross-sectional slope point in the same direction:
+
+| Monthly cross-sectional outcome | Estimate per one-rank increase | HAC(4) t | Two-sided p |
+| --- | ---: | ---: | ---: |
+| Midpoint premium paid | +$35.13 | 2.45 | 0.014 |
+| Terminal option payoff | −$11.26 | −0.42 | 0.672 |
+| Payoff / midpoint premium | −0.0273 | −3.54 | 0.0004 |
+| Gross long-straddle P&L | −$47.13 | −2.87 | 0.004 |
+| Net long-straddle P&L | −$48.77 | −3.01 | 0.003 |
+
+The direct ranks 1–2 minus ranks 11–12 comparison produced **$681.46 more gross P&L per hypothetical long trade** (HAC t = 3.68, p = 0.00023). High deviation ranks were associated with higher entry premiums, but not with larger subsequent terminal payoffs. In this sample, the premium difference was not compensated by realized payoff; that is the immediate cash-flow channel behind E's profitability. This is predictive ordering evidence, not proof of a behavioral mispricing or a causal risk premium.
+
+![Hypothetical long-straddle outcomes by within-month IV-deviation rank](../figures/phase4-e-rank-outcome-profile.png)
+
+E is still a **relative forced rank**. Three selected longs had non-negative deviations, and 55 selected shorts had non-positive deviations. Those exceptions earned positive aggregate P&L, so deviation's absolute sign is not the operative rule. The strategy buys the two lowest and sells the two highest readings even when all readings lie on the same side of zero.
+
+The result is not eliminated by removing any one currency. The most demanding single-currency exclusion removed AUD and left $71,888 net with a 0.717 Sharpe. AUD, NZD, MXN and CAD contributed the most; DKK was the weakest aggregate contributor. These are dependence diagnostics, not alternative currency-selection rules.
+
+[Cash-flow components](../data/phase4/e_component_attribution.csv) · [Rank outcome profile](../data/phase4/e_rank_outcome_profile.csv) · [HAC rank tests](../data/phase4/e_rank_ordering_hac_tests.csv) · [Forced-ranking exceptions](../data/phase4/e_forced_ranking_attribution.csv) · [Currency attribution](../data/phase4/e_currency_leg_attribution.csv) · [Leave-one-currency-out diagnostic](../data/phase4/e_leave_one_currency_out.csv)
+
 ## What failed in 2020
 
 E earned positive annual P&L in every year from 2013 through 2019, then lost $24,159 in 2020. Raw IV A lost $33,098 in 2020. The damage was concentrated in short-volatility positions:

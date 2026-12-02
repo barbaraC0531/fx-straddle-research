@@ -1,0 +1,5 @@
+﻿side,absolute_sign_class,trades,months,mean_iv_deviation_points,total_net_pnl_usd,mean_net_pnl_per_trade_usd,positive_trade_fraction
+long,long despite non-negative deviation,3,3,0.3204615232507611,2829.925898260951,943.3086327536503,0.3333333333333333
+long,long with negative deviation,189,96,-3.7044479595081086,60543.65499957535,320.3367989395521,0.544973544973545
+short,short despite non-positive deviation,55,40,-1.0280305952043889,7105.811656916224,129.196575580295,0.6545454545454545
+short,short with positive deviation,137,81,2.2889003722408274,27078.713209708476,197.6548409467772,0.583941605839416

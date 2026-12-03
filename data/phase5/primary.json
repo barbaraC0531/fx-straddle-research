@@ -1,0 +1,15 @@
+{
+  "annualized_sharpe": 0.8480536612852411,
+  "classification": "ECONOMIC PASS",
+  "eligible": 720,
+  "gross_usd": 67805.99562321577,
+  "max_drawdown_usd": 17189.135791808385,
+  "mean_monthly_usd": 785.1876968306522,
+  "months": 60,
+  "net_usd": 47111.26180983913,
+  "observed_sign": "positive",
+  "option_cost_usd": 20694.733813376635,
+  "positive_complete_years": 4,
+  "positive_months": 33,
+  "trades": 240
+}

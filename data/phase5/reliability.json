@@ -1,0 +1,21 @@
+{
+  "complete_series": true,
+  "finite_sharpe": 20000,
+  "hac_mean": {
+    "estimate": 785.1876968306522,
+    "lower": -203.33038746530815,
+    "se": 504.35522504288866,
+    "upper": 1773.7057811266125
+  },
+  "method": "HAC(4) Bartlett; noncircular 6-month block bootstrap",
+  "replications": 20000,
+  "seed": 20261201,
+  "sharpe_ci": [
+    -0.3081857920639738,
+    1.8644331369679785
+  ],
+  "total_ci": [
+    -15947.958367077928,
+    99620.50329237207
+  ]
+}

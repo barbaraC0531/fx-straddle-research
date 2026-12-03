@@ -6,7 +6,7 @@
 
 The project began as a replication and robustness study of the long-low-IV/short-high-IV FX straddle trade. Raw IV performed well in the original development sample but did not carry forward, and neither additional characteristics nor broader prespecified currency universes restored its earlier Sharpe. That decay led to the current question: raw IV mixes persistent volatility differences across currencies with temporary changes in option pricing. A later exploratory branch therefore compares raw IV with each currency's current IV relative to its own historical mean.
 
-The current result is not a new paper replication. Methods C–E and the state analysis are AI-assisted, exploratory and post-result in important places. The 2013–2020 period is a development sample for this branch. The 2021–2025 outcomes have not been inspected for Method E or any future gate, although those years were already examined for the earlier raw-IV benchmark.
+The current result is not a new paper replication. Methods C–E and the state analysis are AI-assisted, exploratory and post-result in important places. The 2013–2020 period is a development sample for this branch. After freezing Method E without adding a warning gate, we ran one retrospective evaluation over all 60 months from 2021 through 2025. Those years had already been examined for the earlier raw-IV benchmark, so this is a later-period holdout rather than a pristine untouched out-of-sample test.
 
 ## Current findings
 
@@ -25,6 +25,14 @@ All five methods below use the same 12-currency universe, 96 expiry months from 
 ![Cumulative net P&L of IV ranking and IV deviation](figures/phase4-iv-ranking-vs-deviation.png)
 
 E beat A by $107,088 on the matched months (HAC p = 0.00022), but it was chosen after earlier results were reviewed. Its $36,793 advantage over the independently refitted D model was not statistically significant (HAC p = 0.249). These are development comparisons, not multiple-testing-adjusted confirmatory evidence.
+
+### Final 2021–2025 retrospective holdout
+
+The unchanged Method E rule produced **+$47,111 net P&L** over 60/60 evaluable months and 240 settled positions. Annualized Sharpe was **0.848**, maximum drawdown was **$17,189**, 33 months were positive and four of five complete years were profitable. The long and short legs contributed +$23,998 and +$23,113 respectively.
+
+![Cumulative net P&L of frozen Method E in the 2021–2025 retrospective holdout](figures/phase5-method-e-oos-cumulative.png)
+
+The result remained positive at twice the modeled execution cost (+$26,417). Statistical uncertainty is still material: the noncircular six-month block-bootstrap 95% interval for total P&L was **−$15,948 to +$99,621**, and the corresponding Sharpe interval was −0.308 to 1.864. Currency dependence also remained important: MXN and CHF supplied about 79% of net P&L. We therefore classify the result as an **economic replication**, not definitive statistical confirmation or evidence of an all-weather deployable strategy. [Detailed holdout results and files](results/phase5-final-method-e-oos.md)
 
 ### Why deviation differs from raw IV
 
@@ -54,7 +62,7 @@ The next economic object is **underpriced stress**, not high volatility by itsel
 
 ## What the evidence currently supports
 
-Within the 2013–2020 development sample, within-currency IV deviation predicts a cross-sectional wedge between entry premium and subsequent terminal payoff. The wedge is not present in the same way for raw IV, is not eliminated by removing one currency, and is vulnerable to rare short-volatility tail losses. The present evidence does **not** establish a causal mispricing, an all-weather strategy, an executable regime gate or out-of-sample profitability.
+Within the 2013–2020 development sample, within-currency IV deviation predicts a cross-sectional wedge between entry premium and subsequent terminal payoff. The wedge is not present in the same way for raw IV, is not eliminated by removing one currency, and is vulnerable to rare short-volatility tail losses. The frozen rule remained economically profitable in the 2021–2025 retrospective holdout, including under doubled modeled cost, but its confidence interval spans zero and its profits remain concentrated. The present evidence therefore does **not** establish causal mispricing, an all-weather strategy, an executable regime gate or definitive out-of-sample profitability.
 
 ## How the research evolved
 
@@ -65,6 +73,8 @@ Within the 2013–2020 development sample, within-currency IV deviation predicts
 5. **Post-result ablations:** remove RV to form D, then isolate pure IV deviation as E.
 6. **Mechanism analysis:** decompose E into premium, payoff, hedge P&L and execution cost; compare raw IV with deviation.
 7. **Failure-state analysis:** examine 2020 and test simple entry-time common-volatility states before considering a gate.
+8. **Freeze the tested rule:** retain Method E unchanged and do not add a warning gate selected from holdout outcomes.
+9. **One-time later-period evaluation:** run all 60 months from 2021 through 2025 and report economic performance, cost sensitivity, uncertainty and currency concentration.
 
 ## Research origin and paper benchmarks
 

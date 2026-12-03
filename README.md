@@ -12,11 +12,14 @@ The current result is not a new paper replication. Methods C–E and the state a
 
 ### Strategy comparison
 
-The final presentation and audit retain two rules in the main line: the original raw-IV ranking as the research starting point, and pure within-currency IV deviation as the final Method E. Methods B–D were exploratory stepping stones and are not treated as competing final strategies.
+All five methods use the same 12 currencies over 96 development months from January 2013 through December 2020. Methods B–D trace how the historical P&L forecast changed as volatility signals were added or removed. The chart below compares the original raw-IV benchmark (A) with the final IV-deviation rule (E).
 
 | Method | Selection rule | Development net P&L | Annualized Sharpe | Maximum drawdown |
 | --- | --- | ---: | ---: | ---: |
 | A | Raw IV: long two lowest, short two highest | −$9,530 | −0.091 | $44,084 |
+| B | Expanding mean net P&L by currency and trade side | +$56,054 | 0.491 | $27,566 |
+| C | Currency-side history + IV deviation + 63-day realized volatility deviation | +$48,996 | 0.407 | $22,108 |
+| D | Currency-side history + IV deviation, with the IV slope refitted | +$60,765 | 0.553 | $19,262 |
 | E | Pure within-currency historical-mean IV deviation | **+$97,558** | **0.899** | $29,065 |
 
 ![Cumulative net P&L of IV ranking and IV deviation](figures/phase4-iv-ranking-vs-deviation.png)

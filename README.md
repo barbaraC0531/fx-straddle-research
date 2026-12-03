@@ -12,19 +12,16 @@ The current result is not a new paper replication. Methods C–E and the state a
 
 ### Strategy comparison
 
-All five methods below use the same 12-currency universe, 96 expiry months from January 2013 through December 2020, two longs and two shorts, and USD 250 absolute vega per position.
+The final presentation and audit retain two rules in the main line: the original raw-IV ranking as the research starting point, and pure within-currency IV deviation as the final Method E. Methods B–D were exploratory stepping stones and are not treated as competing final strategies.
 
-| Method | Selection rule | Net P&L | Annualized Sharpe | Maximum drawdown |
+| Method | Selection rule | Development net P&L | Annualized Sharpe | Maximum drawdown |
 | --- | --- | ---: | ---: | ---: |
 | A | Raw IV: long two lowest, short two highest | −$9,530 | −0.091 | $44,084 |
-| B | Expanding currency-side historical P&L | +$56,054 | 0.491 | $27,566 |
-| C | Currency history + IV deviation + 63-day RV deviation | +$48,996 | 0.407 | $22,108 |
-| D | Currency history + IV deviation | +$60,765 | 0.553 | $19,262 |
 | E | Pure within-currency historical-mean IV deviation | **+$97,558** | **0.899** | $29,065 |
 
 ![Cumulative net P&L of IV ranking and IV deviation](figures/phase4-iv-ranking-vs-deviation.png)
 
-E beat A by $107,088 on the matched months (HAC p = 0.00022), but it was chosen after earlier results were reviewed. Its $36,793 advantage over the independently refitted D model was not statistically significant (HAC p = 0.249). These are development comparisons, not multiple-testing-adjusted confirmatory evidence.
+E beat A by $107,088 on the matched 2013–2020 months (HAC p = 0.00022). Method E was chosen after earlier results were reviewed, so this comparison is development evidence rather than multiple-testing-adjusted confirmation.
 
 ### Final 2021–2025 retrospective holdout
 
@@ -33,6 +30,24 @@ The unchanged Method E rule produced **+$47,111 net P&L** over 60/60 evaluable m
 ![Cumulative net P&L of frozen Method E in the 2021–2025 retrospective holdout](figures/phase5-method-e-oos-cumulative.png)
 
 The result remained positive at twice the modeled execution cost (+$26,417). Statistical uncertainty is still material: the noncircular six-month block-bootstrap 95% interval for total P&L was **−$15,948 to +$99,621**, and the corresponding Sharpe interval was −0.308 to 1.864. Currency dependence also remained important: MXN and CHF supplied about 79% of net P&L. We therefore classify the result as an **economic replication**, not definitive statistical confirmation or evidence of an all-weather deployable strategy. [Detailed holdout results and files](results/phase5-final-method-e-oos.md)
+
+### Final cross-period audit and risk anatomy
+
+The final audit aligns the 2013–2020 development sample, the 2021–2025 retrospective holdout and the 2013–2025 full history. The combined full-history column is descriptive rather than a new independent test.
+
+| Period | Months | Net P&L | Sharpe | Maximum drawdown | Modeled option cost |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2013–2020 development | 96 | +$97,558 | 0.899 | $29,065 | $33,282 |
+| 2021–2025 holdout | 60 | +$47,111 | 0.848 | $17,189 | $20,695 |
+| 2013–2025 full history, descriptive | 156 | +$144,669 | 0.880 | $29,065 | $53,976 |
+
+All ten worst months carry the short-tail tag, and the short sleeve is the primary loss source in nine. Long-side underperformance compounds seven of the ten losses but is primary only in December 2021. Currency concentration crosses the 60% threshold in three, while none of the ten is cost-driven. Across all 60 negative months, the primary mode is short-tail in 33, long-side in 20 and cost-driven in seven; the seven cost-driven months lose only $1,205 in total.
+
+![Worst Method E months decomposed into long and short legs](figures/final-cross-period-worst-month-leg-decomposition.png)
+
+The mechanism ordering also survives: the premium-minus-payoff rank wedge is +$46 in development and +$52 in holdout, while hypothetical long-straddle net P&L declines by $49 and $54 per rank respectively. Holdout cumulative P&L reaches zero only when total modeled option execution cost rises to 3.28× baseline, equivalent to $196 of additional unmodeled cost per settled position. This is an ex post cost budget, not an estimate of actual omitted dealer costs.
+
+[Final audit, interpretation and publication files](results/final-cross-period-audit.md)
 
 ### Why deviation differs from raw IV
 

@@ -1,0 +1,13 @@
+{
+  "all_months_have_four_trades": true,
+  "all_months_have_two_positions_per_side": true,
+  "development_monthly_reconciliation_error": 1.8189894035458565e-12,
+  "development_months": 96,
+  "full_history_months": 156,
+  "holdout_monthly_reconciliation_error": 1.5916157281026244e-12,
+  "holdout_months": 60,
+  "maximum_trade_gross_identity_error": 1.8189894035458565e-12,
+  "maximum_trade_net_identity_error": 1.8189894035458565e-12,
+  "months_are_complete_2013_2025": true,
+  "total_trades": 624
+}

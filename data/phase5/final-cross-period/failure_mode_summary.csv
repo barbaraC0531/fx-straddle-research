@@ -1,0 +1,15 @@
+scope,summary_type,failure_label,months,net_pnl_usd
+all_negative_months,overlapping_tag,A: Short-tail failure,40,-130985.26436936791
+all_negative_months,overlapping_tag,B: Long-side failure,39,-91934.2644774571
+all_negative_months,overlapping_tag,C: Single-currency concentration,33,-76160.69804349453
+all_negative_months,overlapping_tag,D: Cost-driven failure,7,-1204.5708068855938
+all_negative_months,primary_mode,A: Short-tail failure,33,-117101.85322246079
+all_negative_months,primary_mode,B: Long-side failure,20,-35391.22615768111
+all_negative_months,primary_mode,D: Cost-driven failure,7,-1204.5708068855938
+worst_10_months,overlapping_tag,A: Short-tail failure,10,-68991.19687129048
+worst_10_months,overlapping_tag,B: Long-side failure,7,-40525.81366326893
+worst_10_months,overlapping_tag,C: Single-currency concentration,3,-26504.019566328672
+worst_10_months,overlapping_tag,D: Cost-driven failure,0,0.0
+worst_10_months,primary_mode,A: Short-tail failure,9,-64443.60941147119
+worst_10_months,primary_mode,B: Long-side failure,1,-4547.587459819293
+

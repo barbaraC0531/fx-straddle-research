@@ -22,6 +22,8 @@ All five methods below use the same 12-currency universe, 96 expiry months from 
 | D | Currency history + IV deviation | +$60,765 | 0.553 | $19,262 |
 | E | Pure within-currency historical-mean IV deviation | **+$97,558** | **0.899** | $29,065 |
 
+![Cumulative net P&L of IV ranking and IV deviation](figures/phase4-iv-ranking-vs-deviation.png)
+
 E beat A by $107,088 on the matched months (HAC p = 0.00022), but it was chosen after earlier results were reviewed. Its $36,793 advantage over the independently refitted D model was not statistically significant (HAC p = 0.249). These are development comparisons, not multiple-testing-adjusted confirmatory evidence.
 
 ### Why deviation differs from raw IV

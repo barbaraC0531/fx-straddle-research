@@ -1,8 +1,14 @@
 # BUS9811 Final Presentation Checklist
 
-Updated: 2026-12-02
+Updated: 2026-12-03
 
 This is the short working checklist for finishing the presentation. Keep the main story focused on **IV ranking** and **IV deviation (Method E)**. Do not reopen discarded strategy branches unless the group deliberately changes the research question.
+
+## Current slide 13 and slide 14 evidence
+
+- Slide 13 risk wording: **The long leg cushioned some severe short-leg losses, but the magnitude varied across periods and did not provide complete protection.** In the full-history worst 10% of short-leg months, long P&L offset 19.2% of aggregate short losses; both sleeves lost in four of 16 months. The cohort is selected using short-leg P&L alone. [Risk method and results](../results/phase5-long-leg-risk.md)
+- Slide 14 uncertainty line: **OOS mean monthly net P&L: +$785; 95% CI: −$203 to +$1,774 (includes zero).** The two-sided HAC(4) p-value is 0.12 and can stay in speaker notes. The interval supports describing positive realized holdout P&L together with uncertainty about expected monthly P&L. [Holdout inference](../results/phase5-final-method-e-oos.md)
+- Slide 14 signal label: **IV deviation — controlled pilot candidate.** In the same 60 later-period months, its net P&L exceeded reconstructed raw IV by only $53 per month on average, with a paired 95% interval of −$526 to +$631. [Matched comparison](../results/phase5-raw-iv-comparison.md)
 
 ## Must finish
 

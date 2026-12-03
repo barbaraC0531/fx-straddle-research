@@ -29,7 +29,9 @@ The unchanged Method E rule produced **+$47,111 net P&L** over 60/60 evaluable m
 
 ![Cumulative net P&L of frozen Method E in the 2021–2025 retrospective holdout](figures/phase5-method-e-oos-cumulative.png)
 
-The result remained positive at twice the modeled execution cost (+$26,417). Statistical uncertainty is still material: the noncircular six-month block-bootstrap 95% interval for total P&L was **−$15,948 to +$99,621**, and the corresponding Sharpe interval was −0.308 to 1.864. Currency dependence also remained important: MXN and CHF supplied about 79% of net P&L. We therefore classify the result as an **economic replication**, not definitive statistical confirmation or evidence of an all-weather deployable strategy. [Detailed holdout results and files](results/phase5-final-method-e-oos.md)
+The result remained positive at twice the modeled execution cost (+$26,417). Mean monthly net P&L was **+$785**, with a HAC(4) 95% interval of **−$203 to +$1,774** (two-sided p = 0.12). The noncircular six-month block-bootstrap 95% interval for total P&L was **−$15,948 to +$99,621**. MXN and CHF supplied about 79% of net P&L. The frozen rule met its prespecified positive-total economic criterion, while these intervals leave the expected return uncertain. [Detailed holdout results and files](results/phase5-final-method-e-oos.md)
+
+On the same 12-currency, 60-month later-period panel, a retrospective raw-IV reconstruction earned +$43,948 versus Method E's +$47,111. The paired monthly E-minus-raw-IV difference was +$53, with a HAC(4) 95% interval of −$526 to +$631. This comparison does not establish a later-period return advantage for Method E. [Matched signal comparison](results/phase5-raw-iv-comparison.md)
 
 ### Final cross-period audit and risk anatomy
 
@@ -42,6 +44,8 @@ The final audit aligns the 2013–2020 development sample, the 2021–2025 retro
 | 2013–2025 full history, descriptive | 156 | +$144,669 | 0.880 | $29,065 | $53,976 |
 
 All ten worst months carry the short-tail tag, and the short sleeve is the primary loss source in nine. Long-side underperformance compounds seven of the ten losses but is primary only in December 2021. Currency concentration crosses the 60% threshold in three, while none of the ten is cost-driven. Across all 60 negative months, the primary mode is short-tail in 33, long-side in 20 and cost-driven in seven; the seven cost-driven months lose only $1,205 in total.
+
+Conditioning on the short sleeve's worst 10% of months in the full 2013–2025 history, the long sleeve earned money in 12 of 16 and offset **19.2%** of aggregate short losses. Both sleeves lost in four, and the long sleeve fully offset the short loss in one. The period-specific offset was 4.0% in development and 51.5% in the later period. This diagnostic was designed after the later-period results were observed and does not establish a reliable future tail hedge. [Conditional long-leg risk analysis](results/phase5-long-leg-risk.md)
 
 ![Worst Method E months decomposed into long and short legs](figures/final-cross-period-worst-month-leg-decomposition.png)
 

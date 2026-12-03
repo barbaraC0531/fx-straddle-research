@@ -41,14 +41,16 @@ The cross-sectional mechanism also retained the development-sample direction. Mo
 
 HAC(4) inference and 20,000 noncircular six-month block-bootstrap replications produced:
 
-- 95% interval for mean monthly P&L: −$203 to +$1,774.
+- Mean monthly net P&L: +$785, with a 95% interval of −$203 to +$1,774 (two-sided p = 0.12).
 - 95% interval for total P&L: **−$15,948 to +$99,621**.
 - 95% interval for annualized Sharpe: −0.308 to 1.864.
 
-The economic estimate is positive, but these intervals span zero. Profits were also concentrated: MXN contributed +$22,265 and CHF +$15,007, together about 79% of total net P&L. NOK was the largest negative currency contributor at −$2,078.
+The intervals include zero, so the 60-month evidence leaves the expected monthly net P&L uncertain at the conventional 5% level. The p-value describes the frequency of a sample mean at least this extreme under a zero-mean assumption; it is not the probability that the strategy has a zero expected return. Profits were also concentrated: MXN contributed +$22,265 and CHF +$15,007, together about 79% of total net P&L. NOK was the largest negative currency contributor at −$2,078.
 
 ## Interpretation
 
 The frozen Method E rule passed the economic replication check: it remained profitable over the full later-period sample, both legs contributed, four of five years were positive and the result survived doubled modeled cost. The evidence is not strong enough to claim statistical confirmation, broad currency independence, an all-weather strategy or a deployable warning system.
 
 The accompanying files are in [`data/phase5`](../data/phase5): monthly and annual P&L, leg and currency decomposition, cost sensitivity, mechanism slopes, the primary result and the uncertainty report.
+
+The [same-period raw-IV comparison](phase5-raw-iv-comparison.md) and [conditional long-leg risk analysis](phase5-long-leg-risk.md) provide additional interpretation for the presentation. Their analyses were completed after the Method E holdout result was observed.

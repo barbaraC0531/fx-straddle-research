@@ -12,7 +12,7 @@ The current result is not a new paper replication. Methods C–E and the state a
 
 ### Strategy comparison
 
-All five methods use the same 12 currencies over 96 development months from January 2013 through December 2020. Methods B–D trace how the historical P&L forecast changed as volatility signals were added or removed. The chart below compares the original raw-IV benchmark (A) with the final IV-deviation rule (E).
+All five methods use the same 12 currencies over 96 development months from January 2013 through December 2020. Methods B–D trace how the historical P&L forecast changed as volatility signals were added or removed. The chart below tracks cumulative net P&L for all five methods and highlights the final IV-deviation rule (E).
 
 | Method | Selection rule | Development net P&L | Annualized Sharpe | Maximum drawdown |
 | --- | --- | ---: | ---: | ---: |
@@ -22,7 +22,7 @@ All five methods use the same 12 currencies over 96 development months from Janu
 | D | Currency-side history + IV deviation, with the IV slope refitted | +$60,765 | 0.553 | $19,262 |
 | E | Pure within-currency historical-mean IV deviation | **+$97,558** | **0.899** | $29,065 |
 
-![Cumulative net P&L of IV ranking and IV deviation](figures/phase4-iv-ranking-vs-deviation.png)
+![Monthly cumulative net P&L for methods A–E from 2013 through 2020, with Method E highlighted](figures/phase4-methods-a-to-e-cumulative.png)
 
 E beat A by $107,088 on the matched 2013–2020 months (HAC p = 0.00022). Method E was chosen after earlier results were reviewed, so this comparison is development evidence rather than multiple-testing-adjusted confirmation.
 
